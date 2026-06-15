@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+typer>=0.12.0
+rich
+pandas
+python-multipart
+reportlab
+weasyprint
+pytest
+pytest-asyncio
+httpx
+pdfplumber
+pyyaml
+python-dotenv

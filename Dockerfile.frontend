@@ -1,0 +1,25 @@
+# Frontend Docker image - multi-stage build
+FROM node:18-slim AS builder
+
+WORKDIR /app
+
+# Copy frontend source
+COPY frontend/package.json frontend/package-lock.json* ./
+RUN npm ci
+
+COPY frontend/ ./
+RUN npm run build
+
+# Production stage: serve built SPA
+FROM node:18-slim
+
+WORKDIR /app
+
+# Copy built artifacts from builder
+COPY --from=builder /app/dist ./dist
+
+# Expose Vite preview port
+EXPOSE 5173
+
+# Use npx serve to serve static files with SPA fallback support
+CMD ["npx", "serve", "-s", "dist", "-l", "5173"]
